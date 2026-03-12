@@ -62,3 +62,35 @@
 ### 문제 10: 축(Axix) 개념 이해
 - axis=0은 행(Row) 연산
 - axis=1은 열(Column) 연산
+
+
+### 문제 11: 데이터 정렬(Sorting) 심화
+- argsort는 값 자체를 정렬한 결과가 아니라, 정렬되었을 때의 원래 위치(인덱스)를 알려주는 함수
+- np.argsort(배열)
+- argsort의 기본값은 오름차순 정렬
+
+
+### 문제 12: 복합 조건 처리를 위한 np.select(다중 분기 벡터화)
+- np.where는 단일 조건 처리에만 적합
+- np.select는 다중 조건문을 벡터화하여 처리
+  - if-elif-else 루프보다 압도적으로 빠름
+
+  
+### 문제 13: 그룹별 통계량 기반 데이터 변환(groupby + transform)
+- DataFrame이란? 판다스에서 사용하는 표 형태의 데이터 구조
+- df.grooupby()란? 괄호 안의 열을 기준으로 데이터를 나눠 묶는 것 
+- transform('mean')이란? 그룹별로 계산한 값을 원래 데이터의 행 개수에 맞게 변환해서 반환하는 함수
+  - df.groupby(기준열)[계산할열].transform(연산)
+
+
+### 문제 14: 벡터 기반 유클리드 거리 계산(Broadcasting ML 기초)
+- diff = X - P가 왜 가능할까?
+  - X의 shape -> (3,2), P의 shape -> (2,) = 브로드캐스팅됨
+- np.linalg.norm(diff)는 2차원 배열의 길이를 구함
+- axis는 행 하나씩 계산
+
+
+### 문제 15: 시계열 데이터 처리(Rolling Window와 이동 평균)
+- Series는 판다스의 1차원 데이터 구조
+- rolleing(window = 3)은? 크기가 3인 창을 데이터 위에서 한칸씩 이동시켠서 계산
+- mear()이란? 각 구간에 대해 평균을 구함
